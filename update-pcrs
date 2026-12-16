@@ -6,7 +6,7 @@ DEFAULT_PCRS="0+4+7+11"
 # Define a function for the usage/help message
 usage() {
   cat <<EOF
-Usage: ${0##*/} [options] /dev/your_luks_device [optional_pcrs_list]
+Usage: ${0##*/} [options] /dev/your_luks_device [pcrs_list]
 
 Options:
     -h      Display this help message and exit.
