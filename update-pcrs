@@ -95,7 +95,6 @@ fi
 # Run dracut to regenerate the initramfs
 echo ""
 echo "🔄 3/3: Regenerating the initramfs..."
-echo ""
 if dracut -f; then
   echo ""
   echo "    ✅ initramfs successfully regenerated."
