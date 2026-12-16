@@ -7,7 +7,7 @@ DEFAULT_PCRS="0+4+7+11"
 # --- End Configuration ---
 
 # Define a function for the usage/help message
-print_usage() {
+usage() {
   echo ""
   echo "Usage: /usr/local/bin/update-pcrs [options] /dev/your_luks_device [optional_pcrs_list]"
   echo ""
@@ -29,7 +29,7 @@ print_usage() {
 if [ "$EUID" -ne 0 ]; then
   echo ""
   echo "🚨 Please run this script with sudo!"
-  print_usage # Call the centralized usage function
+  usage # Call the centralized usage function
   exit 1
 fi
 
@@ -41,7 +41,7 @@ while getopts "hv" opt; do
   case $opt in
   h)
     # Help option (-h)
-    print_usage
+    usage
     ;;
   v)
     # Version option (-v)
@@ -51,7 +51,7 @@ while getopts "hv" opt; do
     ;;
   \?)
     # Unknown option is handled by getopts printing an error to stderr
-    print_usage # Then print the usage/help message
+    usage # Then print the usage/help message
     ;;
   esac
 done
@@ -63,7 +63,7 @@ shift $((OPTIND - 1))
 if [ -z "$1" ]; then
   echo ""
   echo "🚨 Missing required LUKS block device path!"
-  print_usage # Call the centralized usage function
+  usage # Call the centralized usage function
 fi
 
 LUKS_DEVICE="$1"
