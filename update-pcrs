@@ -1,57 +1,51 @@
-#!/bin/bash
+#!/usr/bin/env bash
 
-# --- Default Configuration ---
-SCRIPT_VERSION="1.0.1"
-# Default, high-security PCR configuration.
+SCRIPT_VERSION="v1.0.2"
 DEFAULT_PCRS="0+4+7+11"
-# --- End Configuration ---
 
 # Define a function for the usage/help message
 usage() {
-  echo ""
-  echo "Usage: /usr/local/bin/update-pcrs [options] /dev/your_luks_device [optional_pcrs_list]"
-  echo ""
-  echo "Options:"
-  echo "  -h        Display this help message and exit."
-  echo "  -v        Display version information and exit."
-  echo ""
-  echo "Example 1: Default PCRs [$DEFAULT_PCRS]"
-  echo ""
-  echo "    update-pcrs /dev/sda3"
-  echo ""
-  echo "Example 2: Custom PCRs"
-  echo ""
-  echo "    update-pcrs /dev/sda3 0+4+7"
-  exit 0
+  cat <<EOF
+Usage: ${0##*/} [options] /dev/your_luks_device [optional_pcrs_list]
+
+Options:
+    -h      Display this help message and exit.
+    -v      Display version information and exit.
+    
+Example 1: Default PCRs [$DEFAULT_PCRS]
+
+        update-pcrs /dev/sda3
+        
+Example 2: Custom PCRs
+
+        update-pcrs /dev/sda3 0+4+7
+EOF
 }
 
-# Check if the script is run with root privileges (or sudo)
+# Check if the script is run with root privileges
 if [ "$EUID" -ne 0 ]; then
   echo ""
   echo "🚨 Please run this script with sudo!"
-  usage # Call the centralized usage function
+  usage
   exit 1
 fi
 
-# --- Option Parsing with getops ---
-# Initialize 'opt' to prevent SpellCheck warning SC2154
+# Option Parsing with 'getops'
 opt=""
-
 while getopts "hv" opt; do
   case $opt in
   h)
-    # Help option (-h)
     usage
+    exit 0
     ;;
   v)
-    # Version option (-v)
     echo ""
-    echo "Update PCRs Script v$SCRIPT_VERSION"
+    echo "Update PCRs Script $SCRIPT_VERSION"
     exit 0
     ;;
   \?)
-    # Unknown option is handled by getopts printing an error to stderr
-    usage # Then print the usage/help message
+    usage
+    exit 1
     ;;
   esac
 done
@@ -63,12 +57,11 @@ shift $((OPTIND - 1))
 if [ -z "$1" ]; then
   echo ""
   echo "🚨 Missing required LUKS block device path!"
-  usage # Call the centralized usage function
+  usage
+  exit 1
 fi
 
 LUKS_DEVICE="$1"
-
-# Determine the PCR list: use the second argument if provided, otherwise use the default.
 PCRS="${2:-$DEFAULT_PCRS}"
 
 echo ""
