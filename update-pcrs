@@ -24,7 +24,6 @@ EOF
 
 # Check if the script is run with root privileges
 if [ "$EUID" -ne 0 ]; then
-  echo ""
   echo "🚨 Please run this script with sudo!"
   usage
   exit 1
@@ -39,7 +38,6 @@ while getopts "hv" opt; do
     exit 0
     ;;
   v)
-    echo ""
     echo "Update PCRs Script $SCRIPT_VERSION"
     exit 0
     ;;
@@ -55,7 +53,6 @@ shift $((OPTIND - 1))
 
 # Check for the required LUKS block device path argument
 if [ -z "$1" ]; then
-  echo ""
   echo "🚨 Missing required LUKS block device path!"
   usage
   exit 1
