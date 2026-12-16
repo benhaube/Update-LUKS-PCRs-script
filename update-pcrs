@@ -64,7 +64,6 @@ PCRS="${2:-$DEFAULT_PCRS}"
 echo ""
 echo "🔐 Starting LUKS2 TPM2 PCR management for: **$LUKS_DEVICE**"
 echo "   Using PCR set: **$PCRS**"
-echo "----------------------------------------------------------------------------------"
 
 # Wipe the existing TPM2 enrollment slot
 echo ""
@@ -108,4 +107,3 @@ fi
 
 echo ""
 echo "✨ **Update process completed successfully!**"
-echo "----------------------------------------------------------------------------------"
